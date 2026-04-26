@@ -1,0 +1,954 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="tr" xml:lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>BebeRehber - Fikir Onay Dokümanı</title>
+  <style>
+    :root {
+      --bg: #f4efe8;
+      --paper: #fffdf9;
+      --paper-strong: #ffffff;
+      --ink: #24333a;
+      --muted: #5f6f75;
+      --line: #d8e1dc;
+      --accent: #7ba393;
+      --accent-strong: #51786c;
+      --accent-soft: #edf5f1;
+      --shadow: 0 22px 60px rgba(40, 57, 53, 0.12);
+      --radius-lg: 28px;
+      --radius-md: 18px;
+      --radius-sm: 12px;
+    }
+    html {
+      line-height: 1.7;
+      font-family: "Avenir Next", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+      font-size: 18px;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at top left, rgba(244, 194, 166, 0.42), transparent 30%),
+        radial-gradient(circle at top right, rgba(123, 163, 147, 0.25), transparent 26%),
+        linear-gradient(180deg, #fbf7f1 0%, #f3eee6 100%);
+      scroll-behavior: smooth;
+    }
+    body {
+      margin: 0;
+      padding: 32px 20px 56px;
+      word-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    .page-shell {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 24px;
+      background: rgba(255, 255, 255, 0.55);
+      border: 1px solid rgba(123, 163, 147, 0.18);
+      border-radius: 36px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(14px);
+    }
+    .page-header {
+      margin-bottom: 28px;
+      padding: 32px;
+      text-align: left;
+      background:
+        linear-gradient(135deg, rgba(123, 163, 147, 0.14), rgba(249, 222, 156, 0.18)),
+        var(--paper-strong);
+      border: 1px solid rgba(123, 163, 147, 0.22);
+      border-radius: var(--radius-lg);
+    }
+    .eyebrow {
+      margin: 0 0 10px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent-strong);
+    }
+    .page-header .title {
+      margin: 0;
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+    }
+    .lede {
+      max-width: 65ch;
+      margin: 14px 0 0;
+      color: var(--muted);
+    }
+    .meta-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 22px;
+    }
+    .meta-item {
+      padding: 14px 16px;
+      background: rgba(255, 255, 255, 0.75);
+      border: 1px solid rgba(123, 163, 147, 0.18);
+      border-radius: var(--radius-sm);
+    }
+    .meta-item span {
+      display: block;
+      margin-bottom: 4px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .quick-nav {
+      position: sticky;
+      top: 16px;
+      z-index: 5;
+      margin-bottom: 28px;
+      padding: 14px 18px;
+      background: rgba(255, 253, 249, 0.92);
+      border: 1px solid rgba(123, 163, 147, 0.18);
+      border-radius: 999px;
+      box-shadow: 0 8px 30px rgba(40, 57, 53, 0.08);
+      overflow-x: auto;
+    }
+    .quick-nav ul {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      padding: 0;
+      margin: 0;
+      list-style: none;
+      white-space: nowrap;
+    }
+    .quick-nav a {
+      display: inline-flex;
+      align-items: center;
+      padding: 8px 14px;
+      border-radius: 999px;
+      color: var(--accent-strong);
+      text-decoration: none;
+      background: transparent;
+      transition: background-color 150ms ease, color 150ms ease, transform 150ms ease;
+    }
+    .quick-nav a:hover {
+      background: var(--accent-soft);
+      color: var(--ink);
+      transform: translateY(-1px);
+    }
+    main {
+      background: var(--paper);
+      padding: 30px 32px 40px;
+      border-radius: var(--radius-lg);
+      border: 1px solid rgba(123, 163, 147, 0.16);
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: var(--accent-strong);
+    }
+    a:visited {
+      color: var(--accent-strong);
+    }
+    img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 16px;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.5em;
+      margin-bottom: 0.6em;
+      line-height: 1.2;
+      color: #193038;
+    }
+    h2 {
+      padding-top: 0.2em;
+      font-size: clamp(1.5rem, 3vw, 2rem);
+      border-top: 1px solid var(--line);
+    }
+    h3 {
+      font-size: 1.18rem;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.4em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1.25em 0;
+      padding: 18px 20px;
+      border: 1px solid rgba(123, 163, 147, 0.2);
+      border-left: 5px solid var(--accent);
+      border-radius: 0 var(--radius-md) var(--radius-md) 0;
+      background: var(--accent-soft);
+      color: var(--ink);
+    }
+    blockquote > :first-child {
+      margin-top: 0;
+    }
+    blockquote > :last-child {
+      margin-bottom: 0;
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, "SFMono-Regular", Consolas, monospace;
+      font-size: 0.9em;
+      margin: 0;
+      padding: 0.15em 0.45em;
+      border-radius: 8px;
+      background: #f4f7f5;
+      color: #234450;
+    }
+    td code,
+    blockquote code,
+    p > code:only-child {
+      padding: 0;
+      background: transparent;
+      color: inherit;
+      font-family: inherit;
+      font-size: inherit;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      background: transparent;
+    }
+    .sourceCode {
+      overflow: visible;
+    }
+    .sourceCode pre {
+      padding: 18px 20px;
+      background: #203038;
+      border-radius: var(--radius-md);
+      color: #f7fbf8;
+    }
+    hr {
+      background: linear-gradient(90deg, transparent, rgba(123, 163, 147, 0.45), transparent);
+      border: none;
+      height: 1px;
+      margin: 2em 0;
+    }
+    table {
+      width: 100%;
+      margin: 1.1em 0 1.6em;
+      border-collapse: separate;
+      border-spacing: 0;
+      display: block;
+      overflow-x: auto;
+      border: 1px solid rgba(123, 163, 147, 0.16);
+      border-radius: var(--radius-md);
+      background: var(--paper-strong);
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    thead {
+      background: #eef4f1;
+    }
+    tbody {
+      border: 0;
+    }
+    tr:nth-child(even) td {
+      background: rgba(123, 163, 147, 0.04);
+    }
+    th, td {
+      padding: 14px 16px;
+      text-align: left;
+      vertical-align: top;
+      border-top: 1px solid rgba(123, 163, 147, 0.14);
+    }
+    thead th {
+      border-top: 0;
+      font-size: 0.82rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--accent-strong);
+    }
+    th:first-child,
+    td:first-child {
+      min-width: 190px;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    span.underline{text-decoration: underline;}
+    div.column{display: inline-block; vertical-align: top; width: 50%;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    ul.task-list{list-style: none; padding-left: 0;}
+    ul.task-list li {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      padding: 10px 14px;
+      margin: 8px 0;
+      background: #f7faf8;
+      border: 1px solid rgba(123, 163, 147, 0.14);
+      border-radius: 999px;
+    }
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+      div.sourceCode { overflow: auto; }
+      pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    @media print {
+      body {
+        background: transparent;
+        color: #000;
+        font-size: 12pt;
+        padding: 0;
+      }
+      .page-shell,
+      .page-header,
+      main,
+      .quick-nav {
+        box-shadow: none;
+        border: 0;
+        background: transparent;
+      }
+      .quick-nav {
+        display: none;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+      pre > code.sourceCode { white-space: pre-wrap; }
+      pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #8ea29b;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #8ea29b; padding-left: 4px; }
+    code span.al { color: #ff6b6b; font-weight: bold; }
+    code span.an { color: #8fc3d4; font-weight: bold; font-style: italic; }
+    code span.at { color: #b9df77; }
+    code span.bn { color: #67d69f; }
+    code span.cf { color: #b7f0aa; font-weight: bold; }
+    code span.ch { color: #9dc7ff; }
+    code span.cn { color: #ffc1a6; }
+    code span.co { color: #98c4d0; font-style: italic; }
+    code span.cv { color: #98c4d0; font-weight: bold; font-style: italic; }
+    code span.do { color: #ffb3b3; font-style: italic; }
+    code span.dt { color: #f5c98a; }
+    code span.dv { color: #67d69f; }
+    code span.er { color: #ff7a7a; font-weight: bold; }
+    code span.fl { color: #67d69f; }
+    code span.fu { color: #a8d8ff; }
+    code span.in { color: #98c4d0; font-weight: bold; font-style: italic; }
+    code span.kw { color: #b7f0aa; font-weight: bold; }
+    code span.op { color: #d7e4e0; }
+    code span.ot { color: #a7e2b6; }
+    code span.pp { color: #ffd58a; }
+    code span.sc { color: #9dc7ff; }
+    code span.ss { color: #ffbfd8; }
+    code span.st { color: #9dc7ff; }
+    code span.va { color: #c7ceff; }
+    code span.vs { color: #9dc7ff; }
+    code span.wa { color: #ffd58a; font-weight: bold; font-style: italic; }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+    .image-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 16px;
+      margin: 1.25em 0;
+    }
+    .image-grid figure {
+      margin: 0;
+      padding: 14px;
+      background: #f8fbf9;
+      border: 1px solid rgba(123, 163, 147, 0.16);
+      border-radius: var(--radius-md);
+      box-shadow: 0 8px 22px rgba(40, 57, 53, 0.06);
+    }
+    .image-grid img {
+      width: 100%;
+      height: 260px;
+      object-fit: cover;
+    }
+    .image-grid figcaption {
+      font-size: 0.82em;
+      text-align: center;
+      color: var(--muted);
+      margin-top: 10px;
+    }
+    .logo-grid img {
+      height: 120px;
+      object-fit: contain;
+      background: repeating-conic-gradient(#eef2ef 0% 25%, #ffffff 0% 50%) 50% / 16px 16px;
+      padding: 12px;
+    }
+    figure {
+      margin: 1.25em 0;
+    }
+    figure > img {
+      border: 1px solid rgba(123, 163, 147, 0.16);
+      box-shadow: 0 12px 30px rgba(40, 57, 53, 0.08);
+    }
+    figcaption {
+      margin-top: 10px;
+      font-size: 0.85em;
+      color: var(--muted);
+      text-align: center;
+    }
+    @media (max-width: 900px) {
+      .meta-strip {
+        grid-template-columns: 1fr;
+      }
+      .page-shell {
+        padding: 16px;
+        border-radius: 24px;
+      }
+      .page-header,
+      main {
+        padding: 22px 18px;
+      }
+    }
+    @media (max-width: 600px) {
+      html {
+        font-size: 16px;
+      }
+      body {
+        padding: 14px 12px 28px;
+      }
+      .quick-nav {
+        top: 8px;
+        padding: 10px 12px;
+        border-radius: 22px;
+      }
+      .image-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+  <!--[if lt IE 9]>
+    <script src="//cdnjs.cloudflare.com/ajax/libs/html5shiv/3.7.3/html5shiv-printshiv.min.js"></script>
+  <![endif]-->
+    <meta name="theme-color" content="#7BA393" />
+    <link rel="icon" type="image/png" href="logo/favicon.png" />
+</head>
+<body>
+<div class="page-shell">
+<header id="title-block-header" class="page-header">
+<p class="eyebrow">BebeRehber</p>
+<h1 class="title">Fikir Onay Dokümanı</h1>
+<p class="lede">Bu belge, BebeRehber ürün fikrinin marka, paketleme, teknik altyapı ve teslim kapsamını tek bir okunabilir sunum içinde toplar.</p>
+<div class="meta-strip">
+<div class="meta-item"><span>Öğrenci</span>Deniz İlkay</div>
+<div class="meta-item"><span>Numara</span>22253019</div>
+<div class="meta-item"><span>Tarih</span>06/03/2026</div>
+</div>
+</header>
+<nav class="quick-nav" aria-label="Bölüm navigasyonu">
+<ul>
+<li><a href="#ürün-ismi">Ürün</a></li>
+<li><a href="#ürün-markası">Marka</a></li>
+<li><a href="#domain-alan-adı-kontrolü">Domain</a></li>
+<li><a href="#paketleme-modeli-free-premium">Paketler</a></li>
+<li><a href="#ürün-tanımı-ve-problem-çözümü">Tanım</a></li>
+<li><a href="#teknolojik-altyapı">Teknoloji</a></li>
+<li><a href="#instagram-story-tanıtım-görselleri-10-adet">Story</a></li>
+<li><a href="#logo-tasarımı">Logo</a></li>
+<li><a href="#platform-desteği">Platform</a></li>
+</ul>
+</nav>
+<main>
+<hr />
+<h2 id="ürün-ismi">1. 🏷️ Ürün İsmi</h2>
+<table>
+<colgroup>
+<col style="width: 11%" />
+<col style="width: 88%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Alan</th>
+<th>Açıklama</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Ürün İsmi</strong></td>
+<td><code>BebeRehber</code></td>
+</tr>
+<tr class="even">
+<td><strong>İsmin Anlamı / Hikayesi</strong></td>
+<td><code>BebeRehber ismi, ebeveynlerin bebek bakımı ve gelişimiyle ilgili süreçlerde bir “rehber”e ihtiyaç duyduğu fikrinden gelir. Uygulama, bebeğe dair kayıtları tutmanın yanında ebeveynlerin deneyim paylaşabildiği ve bilgiye erişebildiği bir destek alanı oluşturmayı hedefler.</code></td>
+</tr>
+<tr class="odd">
+<td><strong>Slogan</strong></td>
+<td><code>Ebeveynliğin dijital rehberi, her an yanınızda.</code></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="ürün-markası">2. 🎨 Ürün Markası</h2>
+<table>
+<colgroup>
+<col style="width: 2%" />
+<col style="width: 97%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Alan</th>
+<th>Açıklama</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Marka Adı</strong></td>
+<td><code>BebeRehber</code></td>
+</tr>
+<tr class="even">
+<td><strong>Marka Kimliği</strong></td>
+<td><code>BebeRehber markası, ebeveynlere bebek gelişimi konusunda rehberlik eden, günlük takip araçları sunan ve ebeveynler arasında deneyim paylaşımını destekleyen bir dijital platform anlayışını temsil eder.</code></td>
+</tr>
+<tr class="odd">
+<td><strong>Hedef Kitle Algısı</strong></td>
+<td><code>Hedef kitle, BebeRehber’i ebeveynlerin bebeklerinin gelişimini takip edebildiği, deneyim paylaşabildiği ve ihtiyaç duyduğu bilgilere erişebildiği destekleyici bir ebeveyn platformu olarak algılamalıdır.</code></td>
+</tr>
+<tr class="even">
+<td><strong>Marka Renk Paleti</strong></td>
+<td><code>Ana renk: Gentle Sage (#7BA393) — Yardımcı renkler: Soft Peach (#F4C2A6), Serene Blue (#A8B8D0), Morning Sun (#F9DE9C)</code></td>
+</tr>
+<tr class="odd">
+<td><strong>Tipografi</strong></td>
+<td><code>Başlıklar için Quicksand font ailesi kullanılacaktır. Uygulama içerisindeki metinler ve gövde yazıları için Inter font ailesi tercih edilecektir.</code></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="domain-alan-adı-kontrolü">3. 🌐 Domain (Alan Adı) Kontrolü</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Alan</th>
+<th>Açıklama</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Birincil Domain</strong></td>
+<td><code>beberehber.com</code></td>
+</tr>
+<tr class="even">
+<td><strong>Domain Müsait mi?</strong></td>
+<td><code>Evet — Kontrol tarihi: 05/03/2026</code></td>
+</tr>
+<tr class="odd">
+<td><strong>Kontrol Yapılan Site</strong></td>
+<td><code>godaddy.com</code></td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>📸 <strong>Ekran Görüntüsü:</strong><img src="domain-kontrol.png" alt="Domain kontrol ekran görüntüsü" /></p>
+</blockquote>
+<hr />
+<h2 id="paketleme-modeli-free-premium">4. 💰 Paketleme Modeli (Free &amp; Premium)</h2>
+<h3 id="free-ücretsiz-paket">4.1 Free (Ücretsiz) Paket</h3>
+<table>
+<colgroup>
+<col style="width: 47%" />
+<col style="width: 52%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Özellik</th>
+<th>Açıklama</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Özellik 1</strong></td>
+<td><code>Bebeğin günlük bakım verilerini kaydetme (uyku, beslenme ve bez değişimi)</code></td>
+</tr>
+<tr class="even">
+<td><strong>Özellik 2</strong></td>
+<td><code>Bebeğin gelişim notlarını ve önemli anlarını dijital günlük olarak kaydetme</code></td>
+</tr>
+<tr class="odd">
+<td><strong>Özellik 3</strong></td>
+<td><code>Hamilelik ve bebek gelişimi hakkında temel bilgilendirici içeriklere erişim</code></td>
+</tr>
+<tr class="even">
+<td><strong>Özellik 4</strong></td>
+<td><code>Bebeğin sağlık ve bakım notlarını kaydetme ve önemli hatırlatıcılar oluşturma (aşı, doktor randevusu vb.)</code></td>
+</tr>
+<tr class="odd">
+<td><strong>Kısıtlamalar</strong></td>
+<td><code>Veri geçmişi sınırlıdır, uygulama içerisinde reklam gösterimi bulunur ve topluluk özellikleri ile gelişmiş analiz araçları Premium pakete özeldir.</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="premium-ücretli-paket">4.2 Premium (Ücretli) Paket</h3>
+<table>
+<colgroup>
+<col style="width: 47%" />
+<col style="width: 52%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Özellik</th>
+<th>Açıklama</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Aylık Fiyat</strong></td>
+<td><code>₺79 / ay (≈ $2.5)</code></td>
+</tr>
+<tr class="even">
+<td><strong>Yıllık Fiyat</strong></td>
+<td><code>₺699 / yıl (≈ $22)</code></td>
+</tr>
+<tr class="odd">
+<td><strong>Özellik 1</strong></td>
+<td><code>Sınırsız veri geçmişi ve gelişim kayıtlarına erişim</code></td>
+</tr>
+<tr class="even">
+<td><strong>Özellik 2</strong></td>
+<td><code>Bebeğin gelişim verilerini detaylı grafik ve analizlerle görüntüleme</code></td>
+</tr>
+<tr class="odd">
+<td><strong>Özellik 3</strong></td>
+<td><code>Diğer ebeveynlerle deneyim paylaşımı yapılabilen topluluk alanına erişim</code></td>
+</tr>
+<tr class="even">
+<td><strong>Özellik 4</strong></td>
+<td><code>Bebeğin gelişimine göre kişiselleştirilmiş ebeveyn önerileri</code></td>
+</tr>
+<tr class="odd">
+<td><strong>Özellik 5</strong></td>
+<td><code>Aile paylaşımı: Aynı bebek profiline birden fazla ebeveynin ortak erişimi</code></td>
+</tr>
+<tr class="even">
+<td><strong>Özellik 6</strong></td>
+<td><code>Web uygulaması üzerinden veri analizi dashboard'una, topluluk portalına ve sosyal medya yönetim paneline erişim</code></td>
+</tr>
+<tr class="odd">
+<td><strong>Ek Avantajlar</strong></td>
+<td><code>Reklamsız uygulama deneyimi ve yeni özelliklere erken erişim</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="premium-paket-gerekçesi-neden-bir-kullanıcı-bunun-için-para-öder">4.3 Premium Paket Gerekçesi — Neden Bir Kullanıcı Bunun İçin Para Öder?</h3>
+<p><strong>Paragraf 1 — Gerçek İhtiyaç Analizi:</strong></p>
+<blockquote>
+<p>Yeni ebeveynler bebeğin uyku, beslenme ve sağlık verilerini günlük olarak takip etmek zorunda kalır. Free paket bu verilerin kaydedilmesini sağlar ancak veri geçmişi sınırlı olduğu için ebeveynler yalnızca kısa dönemli kayıtları görüntüleyebilir. Örneğin bir ebeveyn bebeğinin son birkaç aylık uyku düzenini inceleyerek düzenli bir uyku rutini oluşturmak isteyebilir. Free pakette veri geçmişi sınırlı olduğundan bu analiz uzun dönemli olarak yapılamaz. Premium paket ise sınırsız veri geçmişi sunarak ebeveynlerin bebeğin gelişim verilerini aylar hatta yıllar boyunca saklamasına ve bu verileri grafikler üzerinden karşılaştırmasına olanak tanır.</p>
+<p>Premium pakette bulunan aile paylaşımı özelliği de ebeveynler için önemli bir kullanım senaryosu sunar. Örneğin çalışan bir ebeveyn gün içinde bebeğin ne zaman beslendiğini veya ne kadar uyuduğunu anlık olarak takip edemeyebilir. Premium paket sayesinde aynı bebek profiline birden fazla ebeveyn erişebilir ve bakım verileri eş zamanlı olarak görüntülenebilir. Buna ek olarak Premium kullanıcıların ebeveyn topluluğuna erişebilmesi, benzer deneyimleri yaşayan ebeveynlerden tavsiye alınmasını sağlar. Bu özellikler günlük bakım takibini daha düzenli ve paylaşılabilir hale getirdiği için Premium paket kullanıcı açısından gerçek bir değer oluşturur.</p>
+</blockquote>
+<p><strong>Paragraf 2 — Piyasa Karşılaştırması ve Fiyat Gerekçesi:</strong></p>
+<blockquote>
+<p>Piyasada bulunan birçok bebek takip uygulaması temel veri kayıt özelliklerini ücretsiz olarak sunmaktadır. Örneğin <a href="https://apps.apple.com/us/app/huckleberry-baby-child/id1169136078">Huckleberry</a> uygulamasında ebeveynler bebeğin uyku, beslenme ve bez değişimi gibi günlük bakım verilerini ücretsiz olarak kaydedebilmektedir. Bununla birlikte gelişmiş analiz araçları, kişiselleştirilmiş öneriler ve uzman destek sistemleri gibi özellikler genellikle ücretli abonelik paketlerinde sunulmaktadır. <a href="https://apps.apple.com/us/app/huckleberry-baby-child/id1169136078?utm">Kaynak: App Store</a></p>
+<p>Huckleberry uygulamasının ücretli paketlerinde kişiselleştirilmiş uyku planları, veri tabanlı analizler ve ebeveynlere yönelik rehber içerikleri gibi gelişmiş özellikler yer almaktadır. Bu uygulamanın Premium aboneliği yaklaşık <strong>$9.99–$14.99 aylık</strong> veya yıllık abonelik modeli ile sunulmaktadır. <a href="https://www.champagneandcoffeestains.com/huckleberry-baby-tracker-app-review/?utm">Kaynak: Champagne and Coffee Stains</a></p>
+<p>Benzer şekilde ebeveyn uygulamalarının çoğunda temel veri takibi ücretsiz sunulurken, veri analizi, yapay zekâ destekli öneriler ve gelişmiş rehber özellikleri ücretli paketlerde yer almaktadır. Örneğin bazı uygulamalarda uyku tahmin algoritmaları, gelişim raporları ve kişiselleştirilmiş ebeveyn önerileri yalnızca abonelik paketlerinde bulunmaktadır. <a href="https://www.bambii.app/blog/baby-sleep-and-feeding-apps-compared--huckleberry-vs-napper-vs-bambii-which-one-is-right-for-your-family?utm">Kaynak: Bambii</a></p>
+<p>BebeRehber uygulaması da benzer bir iş modeli kullanmaktadır. Free paket ebeveynlerin bebeğin günlük bakım verilerini kaydetmesine olanak tanırken, Premium paket sınırsız veri geçmişi, gelişim verileri için detaylı grafik ve analiz araçları, ebeveyn topluluğuna erişim ve kişiselleştirilmiş ebeveyn önerileri gibi ek özellikler sunmaktadır. Ayrıca aynı bebek profiline birden fazla ebeveynin erişebilmesini sağlayan aile paylaşımı özelliği, bebeğin bakım sürecinin farklı kişiler tarafından ortak şekilde takip edilmesine imkân tanır.</p>
+<p>Uluslararası ebeveyn uygulamalarında Premium abonelik fiyatları genellikle aylık <strong>$9–$15</strong> aralığında değişmektedir. Buna karşılık BebeRehber uygulamasında belirlenen <strong>₺79 aylık</strong> veya <strong>₺699 yıllık</strong> abonelik fiyatı bu fiyat aralığıyla karşılaştırıldığında daha düşük bir seviyede kalmaktadır. Bu nedenle Premium paket sunduğu özellikler ve kullanım kolaylığı dikkate alındığında kullanıcı açısından makul ve ödenebilir bir fiyat aralığında değerlendirilebilir.</p>
+</blockquote>
+<h2 id="ürün-tanımı-ve-problem-çözümü">5. 📊 Ürün Tanımı ve Problem Çözümü</h2>
+<h3 id="ürün-ne-iş-yapar">5.1 Ürün Ne İş Yapar?</h3>
+<blockquote>
+<p>Yeni ebeveynler bebeğin uyku düzeni, beslenme sıklığı, sağlık kontrolleri ve gelişim süreci gibi birçok bilgiyi aynı anda takip etmek zorunda kalır. Bu bilgiler çoğu zaman farklı yerlerde tutulur. Bazı ebeveynler telefonlarının not uygulamalarını kullanırken bazıları kağıt notlar tutar veya mesajlaşma uygulamalarında kayıt saklar. Bu durum verilerin dağınık ve düzensiz olmasına neden olur. Özellikle bebeğin bakımını birden fazla kişinin üstlendiği durumlarda bu bilgilerin herkes tarafından aynı şekilde takip edilmesi zorlaşır. Örneğin bir ebeveyn gün içinde bebeğin ne zaman beslendiğini veya ne kadar uyuduğunu tam olarak hatırlamayabilir ya da bu bilgiler diğer ebeveyn tarafından görülemeyebilir.</p>
+<p>BebeRehber uygulaması bu problemi çözmek amacıyla ebeveynlerin bebeğe ait tüm bakım ve gelişim verilerini tek bir uygulama içerisinde kaydedebilmesini ve düzenli şekilde takip edebilmesini sağlar. Kullanıcılar uygulama üzerinden bebeğin uyku saatlerini, beslenme zamanlarını, bez değişimlerini ve önemli gelişim notlarını kayıt altına alabilir. Örneğin bir ebeveyn bebeğinin son haftalardaki uyku saatlerini inceleyerek düzenli bir uyku rutini oluşup oluşmadığını anlayabilir. Uygulama içerisindeki grafik ve analiz araçları sayesinde ebeveynler bebeğin günlük bakım verilerini daha kolay yorumlayabilir ve değişimleri fark edebilir.</p>
+<p>Uygulama aynı zamanda ebeveynler arasında veri paylaşımını da kolaylaştırır. Premium pakette bulunan aile paylaşımı özelliği sayesinde aynı bebek profiline birden fazla ebeveyn erişebilir. Örneğin gün içerisinde bebeğin bakımını üstlenen ebeveyn beslenme veya uyku verilerini uygulamaya kaydedebilir ve diğer ebeveyn bu bilgileri daha sonra uygulama üzerinden görüntüleyebilir. Böylece bebeğin günlük bakım süreci daha düzenli ve koordineli bir şekilde takip edilebilir.</p>
+<p>Buna ek olarak BebeRehber uygulaması ebeveynlerin yalnızca veri kaydetmesini değil, aynı zamanda bilgi ve deneyim paylaşımı yapabilmesini de hedefler. Premium pakette bulunan ebeveyn topluluğu sayesinde kullanıcılar benzer deneyimleri yaşayan diğer ebeveynlerle iletişim kurabilir ve tavsiye alabilir. Bu özellik özellikle ilk kez ebeveyn olan kullanıcılar için önemli bir destek mekanizması oluşturur.</p>
+<p>BebeRehber aynı zamanda bir web platformu sunarak mobil uygulamayı tamamlayan geniş kapsamlı bir dijital deneyim sağlar. Web platformu dört ana modülden oluşmaktadır: (1) <strong>Dashboard</strong> — ebeveynlerin bebeğe ait uyku, beslenme ve gelişim verilerini detaylı grafikler ve analizlerle görüntüleyebildiği veri analizi paneli; (2) <strong>Sosyal Medya Yönetimi</strong> — BebeRehber markasının sosyal medya hesaplarının içerik planlaması, paylaşım takvimi ve etkileşim takibinin yapılabildiği yönetim paneli; (3) <strong>Topluluk Portalı</strong> — ebeveynlerin deneyim paylaşımı yapabildiği, sorular sorup yanıt alabildiği ve uzman içeriklere erişebildiği web tabanlı topluluk alanı; (4) <strong>Admin Panel</strong> — kullanıcı yönetimi, içerik moderasyonu, abonelik takibi ve platform genelindeki istatistiklerin izlendiği yönetim arayüzü. Bu web modülleri sayesinde ebeveynler mobil uygulama dışında da verilerine erişebilir ve platform yöneticileri tüm sistemi merkezi bir noktadan yönetebilir.</p>
+</blockquote>
+<h3 id="kullanıcı-persona">5.2 Kullanıcı Persona</h3>
+<blockquote>
+<p><strong>Persona 1 — Ayşe Yılmaz (Anne)</strong></p>
+<p>Ayşe Yılmaz 30 yaşında, bir devlet hastanesinde çalışan bir hemşiredir. Üniversitede hemşirelik eğitimi almıştır ve kısa süre önce ilk bebeğini dünyaya getirmiştir. Yoğun çalışma temposu nedeniyle bebeğinin uyku, beslenme ve bakım düzenini düzenli şekilde takip etmekte zorlanmaktadır. Gün içerisinde bebeğin bakımını bazen eşi veya aile büyükleri üstlenmektedir. Ayşe bebeğinin uyku saatlerini, beslenme zamanlarını ve günlük bakım bilgilerini düzenli şekilde kaydetmek istemektedir. Bu sayede bebeğin günlük rutinini daha iyi anlayabileceğini düşünmektedir. BebeRehber uygulamasını kullanarak bu bilgileri kolayca kaydedebilir ve geçmiş kayıtları inceleyebilir. Ayşe aynı zamanda uygulama içerisindeki ebeveyn topluluğunu aktif olarak kullanır. Özellikle ilk kez ebeveyn olduğu için diğer ebeveynlerin deneyimlerini okumak ve benzer durumlar yaşayan kişilerden tavsiye almak ister. Örneğin bebeğin uyku düzeni veya beslenme sıklığı hakkında sorular sorabilir ve topluluktaki diğer kullanıcıların deneyimlerinden yararlanabilir.</p>
+</blockquote>
+<blockquote>
+<p><strong><em>Persona 2 — Mehmet Yılmaz (Baba)</em></strong></p>
+<p>Mehmet Yılmaz 33 yaşında bir yazılım geliştiricisidir ve bilgisayar mühendisliği mezunudur. Uzaktan çalışma imkânı bulunan bir şirkette çalıştığı için gününün bir kısmını evde geçirmektedir. Bu durum bebeğin bakım sürecine zaman zaman daha aktif şekilde dahil olabilmesini sağlar. Mehmet teknolojiye yatkın bir kullanıcıdır ve mobil uygulamaları günlük hayatında sıkça kullanır. BebeRehber uygulamasını bebeğin uyku, beslenme ve bakım verilerini takip etmek için kullanır. Uygulama içerisindeki grafikler sayesinde bebeğin günlük rutinini hızlı bir şekilde inceleyebilir ve bakım düzeni hakkında genel bir fikir edinebilir. Mehmet ayrıca uygulama içerisindeki ebeveyn topluluğunu zaman zaman inceleyerek diğer ebeveynlerin deneyimlerini okumaktan faydalanır. Bu sayede bebeğin gelişimi ve bakım yöntemleri hakkında farklı öneriler öğrenebilir.</p>
+</blockquote>
+<hr />
+<h2 id="madde-kaldırıldı--">6. Madde Kaldırıldı</h2>
+<h2 id="teknolojik-altyapı">7. 🛠️ Teknolojik Altyapı</h2>
+<h3 id="backend-sunucu-tarafı">7.1 Backend (Sunucu Tarafı)</h3>
+<table>
+<colgroup>
+<col style="width: 2%" />
+<col style="width: 2%" />
+<col style="width: 95%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Alan</th>
+<th>Seçim</th>
+<th>Gerekçe</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Programlama Dili</strong></td>
+<td><code>Python</code></td>
+<td><code>Python hızlı geliştirme imkânı sağlayan, geniş kütüphane ekosistemine sahip ve API geliştirme için yaygın olarak kullanılan bir programlama dilidir. Mobil uygulamanın ihtiyaç duyduğu veri işlemleri ve servislerin hızlı şekilde geliştirilmesini sağlar.</code></td>
+</tr>
+<tr class="even">
+<td><strong>Framework</strong></td>
+<td><code>FastAPI</code></td>
+<td><code>FastAPI yüksek performanslı ve modern bir Python frameworküdür. Asenkron çalışma yapısı sayesinde mobil uygulamaların backend servislerine hızlı şekilde erişmesini sağlar ve otomatik API dokümantasyonu geliştirme sürecini kolaylaştırır.</code></td>
+</tr>
+<tr class="odd">
+<td><strong>Veritabanı</strong></td>
+<td><code>PostgreSQL</code></td>
+<td><code>PostgreSQL güvenilir bir ilişkisel veritabanıdır. Kullanıcı bilgileri, bebek bakım kayıtları ve gelişim verileri gibi ilişkili verilerin güvenli ve düzenli şekilde saklanmasına olanak tanır.</code></td>
+</tr>
+<tr class="even">
+<td><strong>API Mimarisi</strong></td>
+<td><code>REST</code></td>
+<td><code>REST mimarisi mobil uygulamalar ile backend servisleri arasında veri iletişimi için yaygın olarak kullanılan bir yaklaşımdır. Basit ve standart yapısı sayesinde mobil istemci ile sunucu arasında veri alışverişi kolay şekilde gerçekleştirilebilir.</code></td>
+</tr>
+<tr class="odd">
+<td><strong>Kimlik Doğrulama</strong></td>
+<td><code>JWT</code></td>
+<td><code>JWT  token tabanlı bir kimlik doğrulama yöntemidir ve mobil uygulamalarda yaygın olarak kullanılır. Kullanıcıların güvenli şekilde giriş yapmasını ve API erişimlerinin doğrulanmasını sağlar.</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="frontend-ön-yüz-web">7.2 Frontend (Ön Yüz) — Web</h3>
+<table>
+<colgroup>
+<col style="width: 27%" />
+<col style="width: 31%" />
+<col style="width: 40%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Alan</th>
+<th>Seçim</th>
+<th>Gerekçe</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Framework</strong></td>
+<td><code>Next.js</code></td>
+<td>Next.js, SSR (Server-Side Rendering) ve SSG (Static Site Generation) desteği sayesinde hem performanslı hem de SEO uyumlu web sayfaları oluşturmaya olanak tanır. Dosya tabanlı yönlendirme yapısı, Dashboard, Sosyal Medya Yönetimi, Topluluk Portalı ve Admin Panel olmak üzere 4 web modülünün düzenli şekilde organize edilmesi için uygun bir altyapı sağlar.</td>
+</tr>
+<tr class="even">
+<td><strong>UI Library</strong></td>
+<td><code>Tailwind CSS + shadcn/ui</code></td>
+<td>Tailwind CSS utility-first yaklaşımıyla hızlı ve tutarlı arayüz geliştirmeyi mümkün kılar. shadcn/ui bileşen kütüphanesi ile birlikte kullanıldığında marka renk paletine (Gentle Sage, Soft Peach, Serene Blue, Morning Sun) uyumlu, erişilebilir ve modern bir kullanıcı arayüzü oluşturulabilir.</td>
+</tr>
+<tr class="odd">
+<td><strong>State Management</strong></td>
+<td><code>Zustand</code></td>
+<td>Zustand hafif yapısı ve minimal API’si sayesinde web uygulamasındaki oturum bilgileri, filtre durumları ve veri state yönetimini basit ve performanslı şekilde gerçekleştirmeye olanak tanır. Redux gibi karmaşık yapılar gerektirmeden 4 web modülü arasında tutarlı state yönetimi sağlar.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="mobil-uygulama">7.3 Mobil Uygulama</h3>
+<table>
+<colgroup>
+<col style="width: 27%" />
+<col style="width: 31%" />
+<col style="width: 40%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Alan</th>
+<th>Seçim</th>
+<th>Gerekçe</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Geliştirme Yaklaşımı</strong></td>
+<td><code>Native</code> ve <code>Cross-platform</code></td>
+<td><code>iOS uygulaması Native olarak geliştirilerek platforma özgü özelliklerden maksimum performans elde edilmesi hedeflenmektedir. Android uygulaması ise geliştirme sürecini hızlandırmak amacıyla Cross-platform yaklaşımı ile geliştirilecektir.</code></td>
+</tr>
+<tr class="even">
+<td><strong>Programlama Dili</strong></td>
+<td><code>Swift</code> ve <code>Dart</code></td>
+<td><code>iOS tarafında Swift kullanılarak Apple ekosistemine uygun, güvenli ve performanslı bir uygulama geliştirilmesi hedeflenmektedir. Android tarafında ise Flutter framework’ünün kullandığı Dart dili tercih edilerek hızlı ve verimli bir geliştirme süreci sağlanacaktır.</code></td>
+</tr>
+<tr class="odd">
+<td><strong>UI Framework</strong></td>
+<td><code>SwiftUI</code> ve <code>Flutter</code></td>
+<td><code>iOS arayüzü için Apple tarafından geliştirilen modern kullanıcı arayüzü framework’ü olan SwiftUI kullanılacaktır. Android tarafında ise Flutter kullanılarak hızlı geliştirme ve tutarlı bir kullanıcı arayüzü sağlanması hedeflenmektedir.</code></td>
+</tr>
+<tr class="even">
+<td><strong>Desteklenen Platformlar</strong></td>
+<td><code>iOS</code> ve <code>Android</code></td>
+<td><code>Uygulama hem iOS hem de Android platformlarını destekleyecek şekilde tasarlanmıştır ve farklı teknolojiler kullanılarak her iki platform için uygun kullanıcı deneyimi sağlanması amaçlanmaktadır.</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="devops-altyapı">7.4 DevOps &amp; Altyapı</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Alan</th>
+<th>Durum</th>
+<th>Açıklama</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Versiyon Kontrolü</strong></td>
+<td>🔒 Zorunlu</td>
+<td>Git</td>
+</tr>
+<tr class="even">
+<td><strong>Kod Deposu</strong></td>
+<td>🔒 Zorunlu</td>
+<td>GitHub</td>
+</tr>
+<tr class="odd">
+<td><strong>Konteynerizasyon</strong></td>
+<td>🔒 Zorunlu</td>
+<td>Docker + Docker Compose</td>
+</tr>
+</tbody>
+</table>
+<h3 id="mimari-diyagram">7.5 Mimari Diyagram</h3>
+<blockquote>
+<figure>
+<img src="architecture.png" alt="BebeRehber Sistem Mimarisi" /><figcaption aria-hidden="true">BebeRehber Sistem Mimarisi</figcaption>
+</figure>
+</blockquote>
+<hr />
+<h2 id="instagram-story-tanıtım-görselleri-10-adet">8. 📱 Instagram Story Tanıtım Görselleri (10 Adet)</h2>
+<div class="image-grid">
+  <figure><img src="stories/story1.png" alt="Story 1"><figcaption>Story 1 — Teaser</figcaption></figure>
+  <figure><img src="stories/story2.png" alt="Story 2"><figcaption>Story 2 — Problem</figcaption></figure>
+  <figure><img src="stories/story3.png" alt="Story 3"><figcaption>Story 3 — Çözüm</figcaption></figure>
+  <figure><img src="stories/story4.png" alt="Story 4"><figcaption>Story 4 — Özellik 1</figcaption></figure>
+  <figure><img src="stories/story5.png" alt="Story 5"><figcaption>Story 5 — Özellik 2</figcaption></figure>
+  <figure><img src="stories/story6.png" alt="Story 6"><figcaption>Story 6 — Özellik 3</figcaption></figure>
+  <figure><img src="stories/story7.png" alt="Story 7"><figcaption>Story 7 — Free vs Premium</figcaption></figure>
+  <figure><img src="stories/story8.png" alt="Story 8"><figcaption>Story 8 — Sosyal Kanıt</figcaption></figure>
+  <figure><img src="stories/story9.png" alt="Story 9"><figcaption>Story 9 — CTA</figcaption></figure>
+  <figure><img src="stories/story10.png" alt="Story 10"><figcaption>Story 10 — Lansman</figcaption></figure>
+</div>
+<hr />
+<h2 id="logo-tasarımı">9. 🎨 Logo Tasarımı</h2>
+<table>
+<colgroup>
+<col style="width: 37%" />
+<col style="width: 62%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Alan</th>
+<th>Açıklama</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Logo Tipi</strong></td>
+<td>Kombinasyon (Logomark + Logotype)</td>
+</tr>
+<tr class="even">
+<td><strong>Ana Renk(ler)</strong></td>
+<td>#7BA393 (Gentle Sage), #F4C2A6 (Soft Peach), #FDFBF7 (Cashmere White), #1F1F1F (Dark Background)</td>
+</tr>
+<tr class="odd">
+<td><strong>Font</strong></td>
+<td>Rounded Sans Serif (modern ve yuvarlatılmış karakter yapısına sahip bir font stili)</td>
+</tr>
+<tr class="even">
+<td><strong>İlham Kaynağı</strong></td>
+<td>Logo tasarımında bebeği temsil eden minimal bir bebek figürü kullanılmıştır. Bebeğin etrafındaki yarım daire formu ebeveynlerin koruyucu rehberliğini simgelerken üstte yer alan yıldız yön gösterme ve rehberlik fikrini temsil eder. Bu tasarım uygulamanın ebeveynlere bebek bakım sürecinde dijital bir rehber olma amacını görsel olarak ifade eder.</td>
+</tr>
+<tr class="odd">
+<td><strong>Kullanım Alanları</strong></td>
+<td>Mobil uygulama ikonu, uygulama içi arayüz, web sitesi, sosyal medya görselleri, tanıtım materyalleri ve uygulama mağazası listeleri</td>
+</tr>
+</tbody>
+</table>
+<h3>Logo Görselleri</h3>
+<div class="image-grid logo-grid">
+  <figure><img src="logo/logo.png" alt="Ana Logo"><figcaption>Ana Logo (Şeffaf)</figcaption></figure>
+  <figure><img src="logo/logo-dark.png" alt="Koyu Arka Plan"><figcaption>Koyu Arka Plan</figcaption></figure>
+  <figure><img src="logo/logo-light.png" alt="Açık Arka Plan"><figcaption>Açık Arka Plan</figcaption></figure>
+  <figure><img src="logo/favicon.png" alt="Favicon"><figcaption>Favicon</figcaption></figure>
+</div>
+<h2 id="platform-desteği">10. 📲 Platform Desteği</h2>
+<table>
+<colgroup>
+<col style="width: 23%" />
+<col style="width: 26%" />
+<col style="width: 26%" />
+<col style="width: 23%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Platform</th>
+<th>Planlanan</th>
+<th>Teknoloji</th>
+<th>Açıklama</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Web Uygulaması</strong></td>
+<td><code>Evet</code></td>
+<td><code>Next.js, Tailwind CSS + shadcn/ui, Zustand</code></td>
+<td>Web platformu dört modülden oluşmaktadır: veri analizi dashboard’u, sosyal medya yönetim paneli, topluluk portalı ve admin panel.</td>
+</tr>
+<tr class="even">
+<td><strong>iOS Uygulaması</strong></td>
+<td><code>Evet</code></td>
+<td><code>Swift</code>, <code>SwiftUI</code></td>
+<td>iOS uygulaması native olarak geliştirilecektir. Uygulamanın Apple App Store üzerinden dağıtılması planlanmaktadır.</td>
+</tr>
+<tr class="odd">
+<td><strong>Android Uygulaması</strong></td>
+<td><code>Evet</code></td>
+<td><code>Flutter</code>, <code>Dart</code></td>
+<td>Android uygulaması Flutter kullanılarak geliştirilecektir. Uygulamanın Google Play Store üzerinden yayınlanması planlanmaktadır.</td>
+</tr>
+<tr class="even">
+<td><strong>Tablet Desteği</strong></td>
+<td><code>Evet</code></td>
+<td><code>SwiftUI</code>, <code>Flutter</code></td>
+<td>Uygulama responsive arayüz yapısı ile tablet ekranlarında da çalışabilecek şekilde tasarlanacaktır.</td>
+</tr>
+</tbody>
+</table>
+</main>
+</div>
+</body>
+</html>
