@@ -1,118 +1,121 @@
 <div align="center">
 
-<img src="design/logo/logo.png" alt="BebeRehber" width="160" />
+<img src="design/logo/logo.png" alt="BebeRehber logosu" width="150" />
 
 # BebeRehber
 
 **Ebeveynliğin dijital rehberi, her an yanınızda.**
 
+[Canlı ürün vitrini](https://beberehber.dnzilkay.com) ·
+[Birleşik repo](https://github.com/dnzilkay/BebeRehber-monorepo) ·
+[AI kullanım beyanı](AI_USAGE.md)
+
 </div>
 
----
+## Proje hakkında
 
-BebeRehber; ebeveynlerin bebeklerinin uyku, beslenme ve gelişim verilerini tek bir uygulamada düzenli şekilde takip edebildiği, deneyim paylaşabildiği ve uzman içeriklere erişebildiği bir dijital platformdur. Mobil uygulamalar (iOS ve Android), web platformu (4 modül) ve FastAPI backend ile birlikte çalışır.
+BebeRehber; ebeveynlerin bebek bakım kayıtlarını, gelişim anlarını,
+hatırlatıcılarını ve dijital günlüklerini tek ürün ekosisteminde yönetebilmesi
+için geliştirilmiş çok platformlu bir ürün çalışmasıdır.
 
-Bu repo proje hub'ıdır — tasarım dosyaları ve genel dokümantasyon burada tutulur. Kod platform başına ayrı repolarda geliştirilir.
+Bu repo projenin merkezi ürün hub'ıdır. Canlı tanıtım sitesi, marka sistemi,
+mimari görseller ve platformlar arası dokümantasyon burada tutulur. Uygulama
+kodları platform başına ayrı repolarda da yayınlanır.
 
-## 🌐 Canlı Ürün Vitrini
+> **Yayın durumu:** Canlı bağlantı çalışan bir ürün vitrini sunar. Giriş
+> gerektiren istemciler ve backend şu anda kaynak koddan yerel olarak
+> çalıştırılır; mobil uygulamalar App Store veya Google Play'de yayınlanmış
+> değildir.
 
-[beberehber.dnzilkay.com](https://beberehber.dnzilkay.com)
+## Ürün ekosistemi
 
-Vitrin, bu reponun `site/` klasöründeki Next.js uygulamasından Vercel üzerinde
-yayınlanır. Canlı sayfa ürünün mimarisini ve platformlarını tanıtır; kullanıcı
-girişi gerektiren web istemcisi ve backend ayrı repolarda çalıştırılır.
+| Yüzey | Teknoloji | Kapsam |
+|---|---|---|
+| [Backend](https://github.com/dnzilkay/BebeRehber-api) | FastAPI, PostgreSQL, MinIO | Kimlik doğrulama, bakım kayıtları, günlük, paylaşım, topluluk ve yönetim API'leri |
+| [Web](https://github.com/dnzilkay/BebeRehber-web) | Next.js 15, TypeScript, Tailwind CSS | Dashboard, günlük, timeline, rehberler, topluluk, sosyal medya ve admin deneyimi |
+| [Android](https://github.com/dnzilkay/BebeRehber-android) | Flutter, Dart, Provider | Android için bakım, günlük, hatırlatıcı, paylaşım ve topluluk akışları |
+| [iOS](https://github.com/dnzilkay/BebeRehber-ios) | Swift 5.9, SwiftUI | iOS 16+ için native mobil istemci |
+| [Monorepo](https://github.com/dnzilkay/BebeRehber-monorepo) | Tüm bileşenler | Projenin teslim ve birlikte inceleme sürümü |
 
-## 🧭 Alt Repolar
+## Öne çıkan yetenekler
 
-| Repo | Teknoloji | Açıklama |
-|------|-----------|----------|
-| [BebeRehber-api](https://github.com/dnzilkay/BebeRehber-api) | Python 3.12 · FastAPI · PostgreSQL · JWT · MinIO | REST backend + medya nesne deposu |
-| [BebeRehber-web](https://github.com/dnzilkay/BebeRehber-web) | Next.js 15 · TypeScript · Tailwind · shadcn/ui · Zustand | Web platformu (Dashboard, Sosyal Medya, Topluluk, Admin) |
-| [BebeRehber-ios](https://github.com/dnzilkay/BebeRehber-ios) | Swift 5.9 · SwiftUI · iOS 16+ | Native iOS uygulaması |
-| [BebeRehber-android](https://github.com/dnzilkay/BebeRehber-android) | Flutter 3.x · Dart | Cross-platform Android uygulaması |
+- Uyku, beslenme ve bez değişimi gibi günlük bakım kayıtları
+- Gelişim notları, kilometre taşları ve hatırlatıcılar
+- Fotoğraf ve kısa video destekli dijital günlük
+- Kronolojik timeline ve veri dışa aktarma
+- Davet bağlantısıyla aile paylaşımı
+- Rehber içerikleri ve ebeveyn topluluğu
+- Kullanıcı, içerik ve sosyal medya yönetim yüzeyleri
+- Web, Android ve iOS'ta ortak backend sözleşmesi
 
-## 🚀 Lokal Çalıştırma
+## Gerçek ürün ekranları
 
-Her alt repo Docker ile konteynerize edilmiştir. Hızlı başlangıç:
+| Web dashboard | Web günlük | Web topluluk |
+|---|---|---|
+| ![BebeRehber web dashboard](docs/screenshots/web-dashboard.jpg) | ![BebeRehber web dijital günlük](docs/screenshots/web-journal.jpg) | ![BebeRehber web topluluk portalı](docs/screenshots/web-community.jpg) |
+
+| Android | iOS |
+|---|---|
+| <img src="docs/screenshots/android-dashboard.png" alt="BebeRehber Android dashboard" width="280" /> | <img src="docs/screenshots/ios-dashboard.png" alt="BebeRehber iOS dashboard" width="280" /> |
+
+Görseller yerel demo verisiyle çalışan gerçek istemcilerden alınmıştır.
+
+## Yerel çalıştırma
+
+Önce backend'i başlatın:
 
 ```bash
-# Backend (zorunlu)
 git clone https://github.com/dnzilkay/BebeRehber-api.git
-cd BebeRehber-api && cp .env.example .env && docker compose up --build
-
-# Web (ayrı terminalde)
-git clone https://github.com/dnzilkay/BebeRehber-web.git
-cd BebeRehber-web && cp .env.example .env && docker compose up --build
-
-# Android (Flutter SDK gerekli)
-git clone https://github.com/dnzilkay/BebeRehber-android.git
-cd BebeRehber-android && flutter pub get && flutter run
-
-# iOS (Xcode gerekli — README'deki kurulum adımlarını izle)
-git clone https://github.com/dnzilkay/BebeRehber-ios.git
+cd BebeRehber-api
+cp .env.example .env
+docker compose up --build
 ```
 
-| Servis | URL |
-|--------|-----|
-| API | <http://localhost:8000> |
-| API Swagger | <http://localhost:8000/docs> |
-| Web | <http://localhost:3000> |
+Ardından istediğiniz istemciyi kendi README'sindeki adımlarla çalıştırın:
 
-## 🗂️ Bu Repo Yapısı
+- Web: `http://localhost:3000`
+- API: `http://localhost:8000`
+- OpenAPI: `http://localhost:8000/docs`
+- MinIO Console: `http://localhost:9001`
 
-```
+Mobil uygulamalar Docker yerine Flutter SDK veya Xcode ile çalıştırılır.
+
+## Bu reponun yapısı
+
+```text
 BebeRehber/
-├── README.md
-├── site/                    # Next.js ürün vitrini (Vercel)
+├── site/                     # Vercel'de yayınlanan Next.js ürün vitrini
+├── design/
+│   ├── design-tokens.json   # Ortak renk ve tipografi kaynağı
+│   ├── logo/                # Logo ve favicon dosyaları
+│   └── stories/             # Erken dönem tanıtım çalışmaları
 ├── docs/
-│   ├── proje.md              # Fikir onay dokümanı (tam içerik)
-│   ├── proje.html            # HTML sürümü
-│   ├── architecture.png      # Sistem mimarisi
-│   └── domain-kontrol.png    # Domain müsaitlik kanıtı
-└── design/
-    ├── design-tokens.json    # Renk + tipografi merkezi kaynağı
-    ├── logo/                 # logo.png · logo-dark · logo-light · favicon
-    └── stories/              # Instagram tanıtım görselleri (1–10)
+│   ├── proje.md             # Onaylanan akademik proje kapsamı
+│   └── architecture.png     # İlk sistem mimarisi görseli
+├── AI_USAGE.md
+└── README.md
 ```
 
-## 🎨 Marka Kimliği
+## Marka sistemi
 
-| Token | Hex | Kullanım |
-|-------|-----|----------|
-| Gentle Sage | `#7BA393` | Ana marka rengi, birincil aksiyonlar |
-| Soft Peach | `#F4C2A6` | İkincil aksiyon, vurgular |
-| Serene Blue | `#A8B8D0` | Bilgi kartları, sekmeler |
-| Morning Sun | `#F9DE9C` | Premium etiketler |
-| Cashmere | `#FDFBF7` | Açık tema arka planı |
-| Ink | `#1F1F1F` | Metin / koyu tema arka planı |
+| Token | Renk | Kullanım |
+|---|---|---|
+| Gentle Sage | `#7BA393` | Ana marka rengi |
+| Soft Peach | `#F4C2A6` | İkincil vurgu |
+| Serene Blue | `#A8B8D0` | Bilgi yüzeyleri |
+| Morning Sun | `#F9DE9C` | Premium vurgusu |
+| Cashmere | `#FDFBF7` | Açık arka plan |
+| Ink | `#1F1F1F` | Metin ve koyu yüzey |
 
-**Tipografi:** Başlıklar için **Quicksand**, gövde metni için **Inter**.
+Başlıklarda **Quicksand**, gövde metninde **Inter** kullanılır. Kaynak
+değerler `design/design-tokens.json` dosyasındadır.
 
-Tüm token'lar `design/design-tokens.json` içinde merkezi olarak tanımlıdır ve her platform bu kaynağı referans alır.
+## Ürün modeli
 
-## 📦 Paketleme
+Free/Premium ayrımı ve fiyatlandırma, akademik proje kapsamında hazırlanmış bir
+ürün modeli ve prototip kural setidir. Aktif bir ticari abonelik teklifi
+değildir. Ayrıntılı kapsam [proje dokümanında](docs/proje.md) bulunur.
 
-| | Free | Premium (₺79/ay · ₺699/yıl) |
-|--|------|-----------------------------|
-| Günlük bakım kaydı (uyku/beslenme/bez) | ✅ | ✅ |
-| Gelişim notları | ✅ | ✅ |
-| Hatırlatıcılar (aşı, randevu) | ✅ | ✅ |
-| Dijital günlük — foto / kısa video (≤30 sn) | ✅ Sınırlı | ✅ Sınırsız (≤3 dk video) |
-| Albüm | ✅ En fazla 3 | ✅ Sınırsız + milestone etiketleri |
-| Timeline görünümü | ❌ | ✅ |
-| Bulut yedekleme (medya) | ❌ | ✅ |
-| Sınırsız veri geçmişi | ❌ | ✅ |
-| Detaylı grafik & analiz | ❌ | ✅ |
-| Topluluk portalı | ❌ | ✅ |
-| Aile paylaşımı | ❌ | ✅ |
-| Reklamsız | ❌ | ✅ |
+## Geliştirici
 
-Detaylı paket karşılaştırması ve fiyat gerekçesi için: [docs/proje.md §4](docs/proje.md).
-
-## 📜 Proje Dokümanı
-
-Fikir onay dokümanının tamamı [docs/proje.md](docs/proje.md) içindedir. Bu doküman dönem başında onaylanan kapsamı belirler ve dönem sonu teslimle birebir kıyaslanacaktır.
-
-## 👤 İletişim
-
-**Geliştirici:** Deniz İlkay
+**Deniz İlkay** · Öğrenci no: 22253019
