@@ -1,3 +1,5 @@
+import Image from "next/image";
+
 const repositories = [
   {
     eyebrow: "WEB",
@@ -46,16 +48,59 @@ const features = [
   ["06", "Yönetim", "Kullanıcı, içerik ve abonelik operasyonlarını tek panelden yönetir."],
 ];
 
+const productScreens = [
+  {
+    title: "Bakım dashboard’u",
+    description:
+      "Bebek profili, hızlı bakım kaydı, günlük özetler ve yaklaşan hatırlatıcılar.",
+    image: "/screens/web-dashboard.jpg",
+  },
+  {
+    title: "Dijital günlük",
+    description:
+      "Albümler, aile erişimi ve kronolojik anı kayıtlarını bir araya getiren çalışma alanı.",
+    image: "/screens/web-journal.jpg",
+  },
+  {
+    title: "Topluluk portalı",
+    description:
+      "Kategori filtreleri, uzman içerikleri ve ebeveyn deneyimlerinin paylaşıldığı akış.",
+    image: "/screens/web-community.jpg",
+  },
+];
+
+const mobileScreens = [
+  {
+    platform: "ANDROID",
+    title: "Flutter dashboard",
+    description:
+      "Material 3 ile geliştirilen istemcide bebek seçimi, hızlı bakım kaydı ve günlük özet.",
+    image: "/screens/android-dashboard.png",
+    width: 1080,
+    height: 2400,
+  },
+  {
+    platform: "iOS",
+    title: "Native SwiftUI dashboard",
+    description:
+      "iOS 16+ için native SwiftUI istemcisinde aynı API sözleşmesine bağlı bakım akışı.",
+    image: "/screens/ios-dashboard.png",
+    width: 1179,
+    height: 2556,
+  },
+];
+
 export default function Home() {
   return (
     <main>
       <header className="site-header">
         <a className="brand" href="#top" aria-label="BebeRehber ana sayfa">
-          <img src="/logo.png" alt="" width="44" height="44" />
+          <Image src="/logo.png" alt="" width={44} height={44} priority />
           <span>BebeRehber</span>
         </a>
         <nav aria-label="Ana navigasyon">
           <a href="#urun">Ürün</a>
+          <a href="#ekranlar">Ekranlar</a>
           <a href="#mimari">Mimari</a>
           <a href="#kaynak">Kaynak kod</a>
         </nav>
@@ -109,7 +154,7 @@ export default function Home() {
           <div className="app-window">
             <div className="window-bar">
               <div className="mini-brand">
-                <img src="/logo.png" alt="" width="34" height="34" />
+                <Image src="/logo.png" alt="" width={34} height={34} />
                 <strong>BebeRehber</strong>
               </div>
               <div className="avatar">D</div>
@@ -227,6 +272,73 @@ export default function Home() {
         </div>
       </section>
 
+      <section className="screens-section" id="ekranlar">
+        <div className="screens-heading">
+          <div>
+            <span className="kicker">GERÇEK ÜRÜN EKRANLARI</span>
+            <h2>Prototip değil, çalışan istemciden görüntüler.</h2>
+          </div>
+          <p>
+            Ekranlar yerel demo verisiyle çalışan web, Android ve iOS
+            istemcilerinden alınmıştır. Mobil uygulamalar mağazada yayınlanmış
+            gibi gösterilmeden, doğrulanmış derlemeleriyle sunulur.
+          </p>
+        </div>
+        <div className="screens-grid">
+          {productScreens.map((screen, index) => (
+            <figure className={`screen-card screen-${index + 1}`} key={screen.title}>
+              <div className="screen-browser-bar" aria-hidden="true">
+                <span />
+                <span />
+                <span />
+                <small>localhost · demo ortamı</small>
+              </div>
+              <Image
+                src={screen.image}
+                alt={`BebeRehber web — ${screen.title}`}
+                width={1280}
+                height={720}
+                sizes="(max-width: 760px) 100vw, (max-width: 1100px) 92vw, 760px"
+              />
+              <figcaption>
+                <span>WEB UYGULAMASI</span>
+                <h3>{screen.title}</h3>
+                <p>{screen.description}</p>
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+        <div className="mobile-showcase">
+          <div className="mobile-copy">
+            <span className="kicker">PLATFORMA ÖZGÜ DENEYİM</span>
+            <h3>Aynı ürün dili, iki gerçek mobil istemci.</h3>
+            <p>
+              Android uygulaması Flutter ve Material 3 ile; iOS uygulaması ise
+              SwiftUI ile native olarak geliştirildi. Her iki ekran da çalışan
+              simülatör derlemesinden alınmıştır.
+            </p>
+          </div>
+          {mobileScreens.map((screen) => (
+            <figure className="mobile-card" key={screen.platform}>
+              <div className="mobile-device">
+                <Image
+                  src={screen.image}
+                  alt={`BebeRehber ${screen.platform} — ${screen.title}`}
+                  width={screen.width}
+                  height={screen.height}
+                  sizes="(max-width: 760px) 78vw, 320px"
+                />
+              </div>
+              <figcaption>
+                <span>{screen.platform}</span>
+                <h4>{screen.title}</h4>
+                <p>{screen.description}</p>
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+      </section>
+
       <section className="architecture-section" id="mimari">
         <div className="architecture-copy">
           <span className="kicker">MİMARİ</span>
@@ -294,7 +406,7 @@ export default function Home() {
 
       <footer>
         <a className="brand footer-brand" href="#top">
-          <img src="/logo.png" alt="" width="38" height="38" />
+          <Image src="/logo.png" alt="" width={38} height={38} />
           <span>BebeRehber</span>
         </a>
         <p>Deniz İlkay tarafından tasarlandı ve geliştirildi.</p>
