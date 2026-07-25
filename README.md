@@ -14,6 +14,14 @@ BebeRehber; ebeveynlerin bebeklerinin uyku, beslenme ve gelişim verilerini tek 
 
 Bu repo proje hub'ıdır — tasarım dosyaları ve genel dokümantasyon burada tutulur. Kod platform başına ayrı repolarda geliştirilir.
 
+## 🌐 Canlı Ürün Vitrini
+
+[beberehber.dnzilkay.com](https://beberehber.dnzilkay.com)
+
+Vitrin, bu reponun `site/` klasöründeki Next.js uygulamasından Vercel üzerinde
+yayınlanır. Canlı sayfa ürünün mimarisini ve platformlarını tanıtır; kullanıcı
+girişi gerektiren web istemcisi ve backend ayrı repolarda çalıştırılır.
+
 ## 🧭 Alt Repolar
 
 | Repo | Teknoloji | Açıklama |
@@ -55,6 +63,7 @@ git clone https://github.com/dnzilkay/BebeRehber-ios.git
 ```
 BebeRehber/
 ├── README.md
+├── site/                    # Next.js ürün vitrini (Vercel)
 ├── docs/
 │   ├── proje.md              # Fikir onay dokümanı (tam içerik)
 │   ├── proje.html            # HTML sürümü
@@ -106,4 +115,4 @@ Fikir onay dokümanının tamamı [docs/proje.md](docs/proje.md) içindedir. Bu 
 
 ## 👤 İletişim
 
-**Öğrenci:** Deniz İlkay · 22253019
+**Geliştirici:** Deniz İlkay
