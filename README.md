@@ -7,7 +7,8 @@
 **Ebeveynliğin dijital rehberi, her an yanınızda.**
 
 [Canlı ürün vitrini](https://beberehber.dnzilkay.com) ·
-[Birleşik repo](https://github.com/dnzilkay/BebeRehber-monorepo) ·
+[Web uygulaması](https://github.com/dnzilkay/BebeRehber-web) ·
+[Backend API](https://github.com/dnzilkay/BebeRehber-api) ·
 [AI kullanım beyanı](AI_USAGE.md)
 
 </div>
@@ -35,7 +36,6 @@ kodları platform başına ayrı repolarda da yayınlanır.
 | [Web](https://github.com/dnzilkay/BebeRehber-web) | Next.js 15, TypeScript, Tailwind CSS | Dashboard, günlük, timeline, rehberler, topluluk, sosyal medya ve admin deneyimi |
 | [Android](https://github.com/dnzilkay/BebeRehber-android) | Flutter, Dart, Provider | Android için bakım, günlük, hatırlatıcı, paylaşım ve topluluk akışları |
 | [iOS](https://github.com/dnzilkay/BebeRehber-ios) | Swift 5.9, SwiftUI | iOS 16+ için native mobil istemci |
-| [Monorepo](https://github.com/dnzilkay/BebeRehber-monorepo) | Tüm bileşenler | Projenin teslim ve birlikte inceleme sürümü |
 
 ## Öne çıkan yetenekler
 
