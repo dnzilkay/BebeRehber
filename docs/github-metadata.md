@@ -19,22 +19,6 @@ ve topic alanlarının tutarlı biçimde güncellenmesi için kaynak metindir.
 `beberehber`, `portfolio`, `product-design`, `nextjs`, `typescript`,
 `multi-platform`
 
-## `dnzilkay/BebeRehber-monorepo`
-
-**Açıklama**
-
-> BebeRehber'in FastAPI, Next.js, Flutter ve SwiftUI uygulamalarını bir araya
-> getiren çok platformlu ürün monoreposu.
-
-**Website**
-
-`https://beberehber.dnzilkay.com`
-
-**Topics**
-
-`fastapi`, `nextjs`, `flutter`, `swiftui`, `postgresql`, `minio`,
-`multi-platform`, `portfolio`
-
 ## `dnzilkay/BebeRehber-api`
 
 **Açıklama**

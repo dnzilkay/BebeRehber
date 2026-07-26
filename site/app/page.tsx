@@ -135,11 +135,9 @@ export default function Home() {
             </a>
             <a
               className="secondary-button"
-              href="https://github.com/dnzilkay/BebeRehber-monorepo"
-              target="_blank"
-              rel="noreferrer"
+              href="#kaynak"
             >
-              Birleşik repoya git <span aria-hidden="true">↗</span>
+              Kaynak repolarını incele <span aria-hidden="true">↓</span>
             </a>
           </div>
           <p className="availability-note">
@@ -378,20 +376,20 @@ export default function Home() {
       <section className="source-section" id="kaynak">
         <div>
           <span className="kicker">AÇIK KAYNAK PORTFÖYÜ</span>
-          <h2>Ürünün tamamını kod seviyesinde inceleyin.</h2>
+          <h2>Kaynak kodu platform bazında inceleyin.</h2>
           <p>
-            Birleşik monorepo genel resmi; platform repoları ise her uygulamanın
-            bağımsız geçmişini ve kurulumunu sunar.
+            Her platform reposu güncel kaynak kodunu, bağımsız geçmişini ve
+            kurulum adımlarını kendi teknoloji bağlamında sunar.
           </p>
         </div>
         <div className="source-actions">
           <a
             className="primary-button light"
-            href="https://github.com/dnzilkay/BebeRehber-monorepo"
+            href="https://github.com/dnzilkay/BebeRehber-web"
             target="_blank"
             rel="noreferrer"
           >
-            Monorepoyu aç <span aria-hidden="true">↗</span>
+            Web reposunu aç <span aria-hidden="true">↗</span>
           </a>
           <a
             className="text-link"
